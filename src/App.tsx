@@ -96,6 +96,11 @@ export default function App() {
       setIsPaystackConfigOpen(true);
     }
 
+    // Support direct crawlable /assessment route (listed in sitemap.xml)
+    if (!reference && (window.location.pathname === '/assessment' || urlParams.get('view') === 'wizard')) {
+      setCurrentView('wizard');
+    }
+
     // Try fast restore from localStorage cached full assessment if available
     let cachedAssessment: StudentAssessment | null = null;
     const cachedDataStr = localStorage.getItem('career_assistant_ke_active_data');

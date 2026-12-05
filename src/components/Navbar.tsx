@@ -17,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onViewActiveReport,
 }) => {
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-300">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
         
         {/* Zone 1: Single text element wordmark */}
@@ -75,16 +75,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Zone 3: Primary action button */}
         <div className="flex items-center gap-2.5">
-          {hasActiveAssessment && onViewActiveReport && (
+          {hasActiveAssessment && isPaid && onViewActiveReport && (
             <button
               onClick={onViewActiveReport}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors hidden sm:inline-flex items-center gap-1.5 cursor-pointer ${
-                isPaid
-                  ? 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
-                  : 'text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200'
-              }`}
+              className="px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors hidden sm:inline-flex items-center gap-1.5 cursor-pointer text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200"
             >
-              <span>{isPaid ? 'View Full Report' : 'Unlock Report (KSh 100)'}</span>
+              <span>View Full Report</span>
             </button>
           )}
 

@@ -1,0 +1,19 @@
+{
+  "name": "Career Assistant KE – KCSE & KUCCPS Career Guidance",
+  "short_name": "MyCareer KE",
+  "description": "Kenya's automated KCSE career guidance and KUCCPS course placement assistant across 514 Kenyan universities, polytechnics, and TVET institutions.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0284c7",
+  "lang": "en-KE",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

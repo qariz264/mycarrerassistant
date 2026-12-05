@@ -29,8 +29,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAssessment }) =
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-      {/* Subtle National Accent Strip */}
-      <div className="h-1 w-full bg-gradient-to-r from-red-600 via-emerald-600 to-sky-600" />
+      {/* Solid Accent Line */}
+      <div className="h-1 w-full bg-sky-600" />
 
       {/* HERO SECTION */}
       <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden bg-white border-b border-slate-200">
@@ -240,8 +240,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStartAssessment }) =
                 a: "We implement the standard KUCCPS weighted cluster points methodology: C = sqrt((r / 48) * (t / 84)) * 48, where 'r' is your raw points in the 4 cluster subjects for the course and 't' is your aggregate performance in your best 7 subjects. Your official KUCCPS weighted cluster points may differ depending on the final KNEC national cohort performance index."
               },
               {
-                q: "Is the full career guidance report free to access?",
-                a: "Yes. Career Assistant KE currently provides 100% free, immediate access to your complete personalized evaluation, institution cut-offs, TVET alternative pathways, and downloadable PDF report."
+                q: "How much does the full career guidance report cost?",
+                a: "You can enter your KCSE grades and preview your mean grade, estimated cluster points, and sample qualifying courses for free. Unlocking the full report with all 150+ qualifying programmes, university cut-offs across 514 institutions, and the downloadable PDF costs a one-time fee of KSh 100 via M-Pesa or Card."
               },
               {
                 q: "What programmes and institutions are covered?",

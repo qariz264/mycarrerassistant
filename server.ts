@@ -188,44 +188,25 @@ let db = loadDatabase();
 // SEO SITEMAP & ROBOTS.TXT ROUTES
 // --------------------------------------------------------------------------------
 
-// Dynamic sitemap.xml matching current host/origin
-app.get('/sitemap.xml', (req: Request, res: Response) => {
-  const host = req.headers.host || 'careerassistant.ke';
-  const protocol = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
-  const baseUrl = process.env.APP_URL || `${protocol}://${host}`;
+// Dynamic sitemap.xml matching production domain https://www.mycareer.co.ke
+app.get('/sitemap.xml', (_req: Request, res: Response) => {
+  const defaultDomain = 'https://www.mycareer.co.ke';
+  const rawBaseUrl = (process.env.SITE_URL || defaultDomain).replace(/\/+$/, '');
   const today = new Date().toISOString().split('T')[0];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>${baseUrl}/</loc>
+    <loc>${rawBaseUrl}/</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>${baseUrl}/?view=wizard</loc>
+    <loc>${rawBaseUrl}/assessment</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/#how-it-works</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/#what-we-analyze</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${baseUrl}/#faq</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>`;
 
@@ -234,16 +215,15 @@ app.get('/sitemap.xml', (req: Request, res: Response) => {
 });
 
 // Dynamic robots.txt pointing to sitemap.xml
-app.get('/robots.txt', (req: Request, res: Response) => {
-  const host = req.headers.host || 'careerassistant.ke';
-  const protocol = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
-  const baseUrl = process.env.APP_URL || `${protocol}://${host}`;
+app.get('/robots.txt', (_req: Request, res: Response) => {
+  const defaultDomain = 'https://www.mycareer.co.ke';
+  const rawBaseUrl = (process.env.SITE_URL || defaultDomain).replace(/\/+$/, '');
 
   const robots = `User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${rawBaseUrl}/sitemap.xml
 `;
   res.header('Content-Type', 'text/plain; charset=utf-8');
   return res.send(robots);
